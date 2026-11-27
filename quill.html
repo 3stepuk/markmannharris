@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Come Theirs Works? — Mark Mann-Harris</title>
+<meta name="description" content="I bought an excellent dictation app, built my own anyway, watched it break overnight, and ended up with a verbatim record of my voice.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#EDEFEA;--paper:#F7F8F5;--ink:#1B2630;--mute:#55636E;--rule:#C9CFC8;--accent:#9A6A12;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14191E;--paper:#1B2229;--ink:#E4E8EA;--mute:#9AA8B2;--rule:#34404A;--accent:#D9A441;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14191E;--paper:#1B2229;--ink:#E4E8EA;--mute:#9AA8B2;--rule:#34404A;--accent:#D9A441;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.075rem/1.65 Newsreader,Georgia,"Times New Roman",serif}
+.site{max-width:760px;margin:0 auto;padding:1.1rem 1.25rem;display:flex;gap:1.4rem;align-items:baseline;font:.9rem/1.4 "Instrument Sans",system-ui,sans-serif}
+.site .brand{font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto}
+.site a{color:var(--mute);text-decoration:none}.site a:hover{color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:1rem 1.25rem 4rem}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.08;font-weight:600;margin:.5em 0 .45em}
+.sub{color:var(--mute);max-width:58ch;margin:0 0 1.4rem;font-size:1.1rem}
+.meta{font:.8rem/1.5 "Instrument Sans",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:1.1rem;margin:0 0 2rem}
+p{margin:0 0 1.15rem;max-width:64ch}
+p.first::first-letter{font-size:3.1rem;line-height:.9;float:left;padding:.08em .08em 0 0;font-weight:600}
+.ask{font-size:1.5rem;line-height:1.3;font-weight:600;margin:2rem 0;padding-left:1.1rem;border-left:3px solid var(--accent);max-width:52ch}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--accent)}
+.note{color:var(--mute);font:.88rem/1.55 "Instrument Sans",system-ui,sans-serif;border-top:1px solid var(--rule);padding-top:1.1em;margin-top:2.8em;max-width:64ch}
+footer{max-width:760px;margin:2rem auto 0;padding:1.5rem 1.25rem 3rem;color:var(--mute);font:.85rem/1.5 "Instrument Sans",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<nav class="site"><a class="brand" href="./">Mark Mann-Harris</a><a href="about.html">About</a></nav>
+<main class="wrap">
+<h1>How Come Theirs Works?</h1>
+<p class="sub">I bought an excellent dictation app, built my own anyway, watched it break overnight, and ended up with a verbatim record of my voice.</p>
+<p class="meta">Notes on Tools &middot; 27 November 2026</p>
+
+<p class="first">There is a very specific, pointless kind of rage that comes from speaking a whole paragraph out loud to an empty screen. You finish the thought, look up expecting to see your words sitting neatly on the page, and find nothing there at all.</p>
+
+<p>I dictate almost everything these days: notes, emails, invoices, chapters of my book. Which is awkward, because I learnt touch typing during Covid, which all seems a bit of a fucking waste now to be honest. Still, speaking is how the work gets done.</p>
+
+<p>A friend had just paid &pound;144 for a year of another app. I had paid about &pound;30 for <a href="https://github.com/Beingpax/VoiceInk">VoiceInk</a>, once, and it is excellent. It does far more than my little attempt at making an app ever will. Yet on 22 November, I still had a slightly daft thought: could I build my own, just to do one specific thing my way?</p>
+
+<p>I asked a pair of AI assistants to make me a dictation tool. It took a day to get something working. You press a key once to start and once to stop. A strip at the top of the screen shows your words as you speak, and the text gets typed straight into whatever you are writing in. Nothing leaves the Mac, there is no subscription, and the free transcription engine runs right on the machine.</p>
+
+<p>I felt pretty pleased with myself. That lasted about forty-eight hours.</p>
+
+<p>On 24 November, it refused to type into an email. An email writing window isn&rsquo;t a normal text box, so the tool refused to put text into it, on principle. We fixed it by pasting instead, leaving me with a lesson that holds well outside computers: a refusal that is right in general is still useless in the moment.</p>
+
+<p>Then came the fault with no explanation.</p>
+
+<p>On 25 November, we ran twenty-one ordinary takes overnight, in real use. Two of them failed. Not two random ones, either. Both failed at 04:45 and 04:55, and both captured no audio at all, not even quiet room noise, just a dead line. The tool had been failing for days and nobody knew why. Then someone looked at the clock. 04:45 is the exact minute my Mac runs its nightly backup. While the computer was busy copying files across drives, the microphone was quietly dropping out.</p>
+
+<p>By 26 November, a diagnostic check showed what was actually happening. The audio thread was getting stuck deep inside the Mac&rsquo;s own sound system, below the app, waiting for a microphone that had simply stopped answering. The dictation software wasn&rsquo;t even broken. The ground underneath it had shifted.</p>
+
+<p>I mean, I am a midwife and a writer, not a software engineer, so I was well out of my depth here. Yet one obvious question was sitting right in front of us.</p>
+
+<p class="ask">&ldquo;How come theirs works?&rdquo;</p>
+
+<p>The app I bought is open source, so we read its code. There was no secret trick in there, just patient engineering. It doesn&rsquo;t take the easy route to the microphone. It talks to the sound system directly, finds the mic by a stable identity rather than a number, notices if the device changes, and falls back to another input if it has to. Finding the answer sitting in someone else&rsquo;s published work didn&rsquo;t make me feel clever. Mostly, I felt grateful that people still share how they build things.</p>
+
+<p>So we wrote a small 700-line helper in C to do the exact same job.</p>
+
+<p>It compiled the first time, crashed on the very first run because of one empty reference, a null pointer, got fixed, and then ran cleanly. First audio now arrives in 19 milliseconds. It hits 99.5% byte accuracy. It takes one clean sound channel instead of mixing two together into silence. When something goes wrong, it tells me what failed in plain words rather than going quiet. If my main microphone dies mid-sentence, a fallback microphone takes over and saves the rest of the sentence, though the words already said do not survive.</p>
+
+<p>By 27 November, my verdict was simple: working really, really well, no more poking. We had three more tests lined up on the list, and we abandoned all three. Not passed, abandoned, because the tool was working and there was nothing left to prove.</p>
+
+<p>Now, before you think I have turned into some sort of tech guru, there is still one honest limit. My microphone interface is plugged into a chain of USB hubs that share a controller with two hard drives, which is why it drops out more often than it should. The fix is to move one plug. It costs nothing, and I still haven&rsquo;t done it yet.</p>
+
+<p>What I actually wanted was the record. Every take I speak into it is saved verbatim on my Mac. Since 22 November, I have dictated 905 entries in five days. That record is the raw material for my voice work, the plain evidence of how I actually talk and what I say. VoiceInk keeps a history of its own, and a good one. Mine keeps every word in a single plain document I can open and search.</p>
+
+<p>And it is worth saying plainly: buying proper dictation software is money well spent. It costs money because it saves you the week. If you have a job to do, a birth to support, or a busy week to get through, paying &pound;30 so you don&rsquo;t spend five days chasing overnight backup glitches is a sensible trade.</p>
+
+<p>Paid software does the job and does it brilliantly. Mine keeps a record of every word I have said into it, and that is worth more to me than all the extra features I gave up.</p>
+
+<p class="note">Drafted with AI assistance; under review.</p>
+</main>
+<footer>Mark Mann-Harris &middot; <a href="mailto:mark@3step.uk">mark@3step.uk</a></footer>
+</body>
+</html>

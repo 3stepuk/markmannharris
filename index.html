@@ -30,14 +30,33 @@ footer{max-width:760px;margin:3rem auto 0;padding:1.5rem 1.25rem 3rem;color:var(
 .site a{color:var(--mute);text-decoration:none}
 .site a:hover{color:var(--ink)}
 a{color:inherit}
+/* PA call to action */
+.site a.pa-link{color:var(--ink);font-weight:600}
+.pa-cta{max-width:760px;margin:1.6rem auto 0;padding:0 1.25rem}
+.pa-cta-inner{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:1.4rem 1.5rem}
+.pa-eyebrow{font:600 .76rem/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 .5rem}
+.pa-head{font-size:clamp(1.4rem,3.4vw,1.9rem);line-height:1.15;font-weight:600;margin:0 0 .45rem;max-width:none}
+.pa-sub{color:var(--mute);margin:0 0 1.1rem;font-size:1rem;max-width:56ch}
+.pa-btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font:600 .98rem/1 "Instrument Sans",system-ui,sans-serif;padding:.9rem 1.3rem;border-radius:999px}
+.pa-btn:hover{opacity:.88}
+.pa-btn:focus-visible{outline:3px solid var(--mute);outline-offset:3px}
 </style>
 </head>
 <body>
-<nav class="site"><a class="brand" href="./">Mark Mann-Harris</a><a href="about.html">About</a></nav>
+<nav class="site"><a class="brand" href="./">Mark Mann-Harris</a><a class="pa-link" href="pa/">Personal assistant</a><a href="about.html">About</a></nav>
 <header class="top">
 <h1>Mark Mann-Harris</h1>
 <p class="sub">A home for things I&rsquo;ve written and thought about &mdash; kept in the open.</p>
 </header>
+
+<section class="pa-cta" aria-labelledby="pa-cta-head">
+  <div class="pa-cta-inner">
+    <p class="pa-eyebrow">Personal assistant</p>
+    <p class="pa-head" id="pa-cta-head">Looking for a personal assistant?</p>
+    <p class="pa-sub">One-to-one support &mdash; company, appointments, and the practical side of the week. Local, and at your pace.</p>
+    <a class="pa-btn" href="pa/">See the PA page &rarr;</a>
+  </div>
+</section>
 
 <main>
 <section>

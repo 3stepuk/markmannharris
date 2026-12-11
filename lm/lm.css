@@ -80,6 +80,15 @@ a.card:hover{border-color:var(--accent)}
 .card p{margin:0; color:var(--mute); font-size:1rem}
 .card .go{display:inline-block; margin-top:.9rem; font:600 .82rem/1 "Instrument Sans",system-ui,sans-serif; letter-spacing:.04em; text-transform:uppercase; color:var(--accent)}
 
+/* the book: cover + blurb */
+.book-intro{display:grid; gap:1.6rem; grid-template-columns:1fr; align-items:start}
+@media(min-width:640px){.book-intro{grid-template-columns:220px 1fr; gap:2rem}}
+.cover{margin:0}
+.cover img{
+  width:100%; display:block; border-radius:8px; border:1px solid var(--rule);
+  box-shadow:0 14px 40px rgba(20,30,40,.18);
+}
+
 /* parts list */
 ol.parts{list-style:none; margin:1rem 0 0; padding:0; counter-reset:p}
 ol.parts li{counter-increment:p; border-top:1px solid var(--rule); padding:1rem 0 1rem 2.6rem; position:relative}
@@ -183,6 +192,7 @@ footer a{color:var(--mute)}
   .wrap{max-width:none; padding:0}
   header.page{padding:0 0 .6rem}
   .worksheet, .card, .quiz{border:1px solid #bbb; break-inside:avoid; background:#fff}
+  .cover img{max-width:120px; box-shadow:none; border:1px solid #bbb}
   .worksheet{page-break-inside:avoid}
   h1,h2,h3{color:#000}
   textarea.lined{border:1px solid #bbb; min-height:8.5rem;

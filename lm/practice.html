@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Practice — Language Matters</title>
+<meta name="description" content="The experiments from each part of Language Matters, with short self-checks to train the ear. Everything stays in your browser.">
+<meta name="theme-color" content="#EDEFEA">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="lm.css">
+</head>
+<body>
+
+<nav class="site">
+  <a class="brand" href="./">Language Matters</a>
+  <a href="./">The book</a>
+  <a href="worksheets.html">Worksheets</a>
+  <a href="diary.html">Six-week diary</a>
+  <a href="practice.html" aria-current="page">Practice</a>
+</nav>
+
+<header class="page wrap">
+  <p class="eyebrow">Practice</p>
+  <h1>Train the ear</h1>
+  <p class="lede">The experiments from each part, and a few short self-checks. These are not tests — notice once, see what happens.</p>
+  <p class="mute">Choose a part. Anything you write saves in this browser and stays here. Nothing is sent anywhere.</p>
+  <div class="toolbar no-print">
+    <span class="savepill" id="saved">Saved</span>
+    <button class="btn ghost" id="clear">Clear my practice</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Parts"></div>
+  <div id="panels"></div>
+</main>
+
+<footer>
+  <div class="wrap" style="padding:0">
+    <em>Language Matters</em> · practice · free to read, share and print.<br>
+    <span style="font-size:.8rem">No accounts, no tracking. Saved in this browser only.</span>
+  </div>
+</footer>
+
+<noscript><div class="wrap"><p class="note">The practice space needs JavaScript. The worksheets and diary pages still print fine.</p></div></noscript>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "lm.practice.v1";
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { store = {}; }
+
+  var pill = document.getElementById("saved"), pt = null;
+  function flash(){ if(!pill) return; pill.classList.add("show"); clearTimeout(pt); pt = setTimeout(function(){ pill.classList.remove("show"); }, 1200); }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} flash(); }
+
+  var PARTS = [
+    {
+      id: "p1", tab: "1 · Map", title: "Part 1 — The map, not the territory",
+      intro: "Hear what the words are doing: the inner picture, and the search instruction behind the sentence.",
+      experiments: [
+        { h: "Three things you hear often", body: "Take three sentences you actually hear in your work. For each: what is missing, what is the map doing, and one clean question that asks for the missing piece without correcting her.", write: true, label: "Three sentences, worked", ph: "\"It was awful.\" — missing: the specific part…" },
+        { h: "Agent or object", body: "Take something from your own week. Write the sentence as you heard it, then two other ways. Don't decide which is right — notice what changes in your body as you say each one.", write: true, label: "Three versions", ph: "\"I was induced.\" / \"They induced me.\" / \"I agreed to an induction.\"" },
+        { h: "Five minutes in the wild", body: "Listen to five minutes of a conversation you're not part of. Notice one deletion, one distortion, one generalisation. Don't respond — you're training the ear, not the mouth." },
+        { h: "One clean question", body: "In a real conversation, ask one question — \"What part was hardest?\" \"Who specifically?\" \"What happened next?\" \"What did you make of that?\" \"What would help, right now?\" — then say nothing. Afterwards, one line: what did you notice in them, and in yourself?", write: true, label: "What I noticed", ph: "In them… In me…" },
+        { h: "The three-column debrief", body: "Take a conversation that stayed with you. Draw three columns: description, interpretation, evaluation. Fill them as honestly as you can. Then ask: what would I have asked, if I'd had this map at the time?", write: true, label: "The question I'd have asked", ph: "Next time I would ask…" }
+      ],
+      ref: {
+        caption: "The pocket card — questions worth keeping",
+        head: ["When you hear", "You might ask"],
+        rows: [
+          ["A judgement with no detail", "\"What part was hardest?\""],
+          ["A vague \"they\"", "\"Who specifically?\""],
+          ["A \"can't\" or a \"must\"", "\"What happens if you do? What if you don't?\""],
+          ["A \"never\" or \"always\"", "\"Has there ever been a time when that wasn't true?\""],
+          ["A feeling presented as fact", "\"How do you know?\""],
+          ["A story that pulls you in", "\"What happened next?\""],
+          ["A person who looks lost", "\"What would help, right now?\""]
+        ]
+      },
+      quiz: {
+        caption: "Self-check — description, interpretation, evaluation",
+        intro: "Sort each sentence. Some will make you pause, which is the point.",
+        opts: ["Description", "Interpretation", "Evaluation"],
+        questions: [
+          { s: "\"She rolled her eyes when I said the word 'induction'.\"", a: 0, why: "Something you saw happen." },
+          { s: "\"She thinks I'm interfering.\"", a: 1, why: "A mind read — you can't see a thought." },
+          { s: "\"That was a difficult appointment.\"", a: 2, why: "A judgement on the event." },
+          { s: "\"He said, 'I don't want to be here.'\"", a: 0, why: "Reported words — description." },
+          { s: "\"He's frightened.\"", a: 1, why: "An interpretation (unless he told you so)." },
+          { s: "\"The room went quiet.\"", a: 0, why: "What you observed." },
+          { s: "\"I handled that badly.\"", a: 2, why: "An evaluation of yourself." },
+          { s: "\"She asked the same question three times.\"", a: 0, why: "A countable observation." },
+          { s: "\"She doesn't trust me.\"", a: 1, why: "An interpretation of her behaviour." }
+        ]
+      }
+    },
+    {
+      id: "p2", tab: "2 · Precision", title: "Part 2 — Precision",
+      intro: "Recover what a sentence left out: deletion, distortion, generalisation. Ask one question at a time, from curiosity.",
+      experiments: [
+        { h: "The three questions", body: "When someone says something vague, ask one of the three: \"Who, specifically?\" \"What, specifically?\" \"How, specifically?\" Just one. Then wait. Write the sentence, the question, and what came back.", write: true, label: "Sentence, question, what came back", ph: "They said… I asked… They said…" },
+        { h: "Catch a should", body: "Notice every \"should\", \"must\" and \"have to\" this week — from others and yourself. For each, ask quietly: whose voice is that? You don't have to say it out loud." },
+        { h: "One clean question", body: "In a real conversation, ask one precise question and then say nothing. Afterwards, one line: what did you notice in them, and in yourself?", write: true, label: "What I noticed", ph: "In them… In me…" },
+        { h: "Frame it", body: "Before your next precise question, say why you're asking: \"I want to understand what matters to you. May I ask a couple of things?\" Notice how the question changes when it has a frame." },
+        { h: "The missing verb", body: "Take three sentences with a vague verb — \"she hurt me\", \"he let me down\", \"it's not working\". For each, ask \"how, specifically?\" and write what comes back. The verb is often the door.", write: true, label: "The vague verb, opened", ph: "\"She hurt me\" → how, specifically? …" }
+      ],
+      ref: null,
+      quiz: {
+        caption: "Self-check — name the pattern",
+        intro: "What is doing the work in each sentence?",
+        opts: ["Deletion", "Nominalisation", "Mind reading", "Universal quantifier", "Generalisation"],
+        questions: [
+          { s: "\"They won't let me.\"", a: 0, why: "Who won't? A noun is missing (and a lost performative)." },
+          { s: "\"I'm useless.\"", a: 4, why: "Useless compared to what? A generalisation, plus a complex equivalence." },
+          { s: "\"There's no communication.\"", a: 1, why: "A verb turned into a thing — who's not saying what to whom?" },
+          { s: "\"She thinks I'm an idiot.\"", a: 2, why: "How do you know what she thinks?" },
+          { s: "\"I always get it wrong.\"", a: 3, why: "Always? Has there ever been a time you didn't?" }
+        ]
+      }
+    },
+    {
+      id: "p3", tab: "3 · Metaphor", title: "Part 3 — Metaphor",
+      intro: "How language shapes the body. Hear the image, name it gently, and ask what movement would look like inside it.",
+      experiments: [
+        { h: "The metaphor audit", body: "For one week, write down the images people use — the ones that carry weight. Note the shape (journey, battle, container, up and down, verdict). What did it make possible? What did it hide? What question opened it?", write: true, label: "Images I heard", ph: "\"I'm in a pit\" — container, down…" },
+        { h: "The body check", body: "When you hear a metaphor, notice your own body. Where does it land? What happens to your breath? This is calibration, not analysis — use it to ask, not to diagnose." },
+        { h: "The re-description", body: "Take a clinical phrase — \"failure to progress\", \"slow labour\", \"not coping\", \"poor maternal effort\". Write three alternative metaphors. Don't choose the best; notice what each one makes you look for.", write: true, label: "Three re-descriptions", ph: "\"Failure to progress\" → …" },
+        { h: "The handover question", body: "Before you go into a room, ask: \"What metaphor am I carrying into this birth?\" Then: what does it make me look for, and what does it make me miss?", write: true, label: "The metaphor I was carrying", ph: "I was carrying… It made me look for… It made me miss…" },
+        { h: "The movement question", body: "Take a closed metaphor — \"stuck\", \"trapped\", \"sinking\", \"going in circles\". Ask: what would movement look like in this picture? Don't solve it. Notice what she says.", write: true, label: "What movement looked like", ph: "In that picture, movement was…" },
+        { h: "The metaphor in the notes", body: "Take a note you wrote or read. Underline the metaphors. What story do they tell? Would you write it differently if the woman were going to read it?" }
+      ],
+      ref: {
+        caption: "Shapes of an image",
+        head: ["The image", "The shape"],
+        rows: [
+          ["\"I'm in a pit\"", "Container / down"],
+          ["\"I'm on the clock\"", "Journey / verdict"],
+          ["\"I'm a vessel\"", "Container"],
+          ["\"My body failed me\"", "Verdict"],
+          ["\"I'm drowning\"", "Down / container"]
+        ]
+      },
+      quiz: {
+        caption: "Self-check — the shape of the image",
+        intro: "Name the shape each metaphor lives in.",
+        opts: ["Container", "Journey", "Verdict", "Down", "Battle"],
+        questions: [
+          { s: "\"I'm in a pit.\"", a: 0, why: "A container, and a downward one — there is a bottom and a top." },
+          { s: "\"I'm on the clock.\"", a: 1, why: "A journey with a pace — and whose clock is it?" },
+          { s: "\"I'm a vessel.\"", a: 0, why: "A container that holds — ask what she is holding." },
+          { s: "\"My body failed me.\"", a: 2, why: "A verdict — there is a judge. What did the body actually do?" },
+          { s: "\"I'm drowning.\"", a: 3, why: "Down, and needing air — what would help her keep her head up?" }
+        ]
+      }
+    },
+    {
+      id: "p4", tab: "4 · Presence", title: "Part 4 — Presence",
+      intro: "The ground the language stands on. Arrive. Notice. Wait. Then speak — the question is the last thing, not the first.",
+      experiments: [
+        { h: "The sixty-second arrival", body: "Before you go in, stand still. Feel your feet. Breathe out. Name one thing you are carrying into the room — a task, a worry, a judgement — then set it down. It will be there when you come out." },
+        { h: "The calibration log", body: "For one week, after each conversation, write three lines: what you noticed in the other person's body; what you noticed in your own; what you did next. Don't interpret — just notice.", write: true, label: "Calibration log", ph: "Her body… My body… What I did…" },
+        { h: "The know-nothing handover", body: "Before you enter, write what you think you know about this woman. Then write: \"She may be different.\" Go in and look for the difference.", write: true, label: "What I thought I knew", ph: "I thought… She may be different, because…" },
+        { h: "The five-second silence", body: "When she stops speaking, count to five before you fill the silence. Notice what happens in the gap." },
+        { h: "The felt-sense pause", body: "When you feel a response in your own body, pause. Ask: where is this in me? Don't analyse it. Let it be information." },
+        { h: "The voice check", body: "Record yourself reading a paragraph. Listen for pace, pitch, volume. Read it again, slower and lower. Notice which one you would want in a birth room." },
+        { h: "The partner's presence audit", body: "With a partner, ask: \"What helps you be here? What pulls you out?\" Write the answers down — they are the birth plan nobody writes.", write: true, label: "What helps, what pulls out", ph: "Helps… Pulls out…" },
+        { h: "The one-sentence handover", body: "Write the handover as if she will read it. One sentence about what she needs, not what she has done. Notice how it changes what you say when you go in.", write: true, label: "The one-sentence handover", ph: "She needs…" }
+      ],
+      ref: {
+        caption: "What you notice, and what it may mean",
+        head: ["What you notice", "What it may mean", "What you might do"],
+        rows: [
+          ["Breath high and fast", "Fear, pain, effort", "Slow your own breath; lower your voice"],
+          ["Shoulders up", "Bracing, tension", "Ask what she is holding"],
+          ["Hand gripping", "Fear, need for control", "Offer a hand; ask before touching"],
+          ["Eyes away", "Overwhelm, shame", "Wait; do not chase"],
+          ["Voice flat", "Exhaustion, disconnection", "Sit down; use her name"],
+          ["Silence after a question", "Something not yet said", "Wait five seconds"],
+          ["Partner on phone", "Fear with nowhere to go", "Give him a job; be kind"]
+        ]
+      },
+      quiz: null
+    },
+    {
+      id: "p5", tab: "5 · Three-step", title: "Part 5 — The three-step process",
+      intro: "Language, memory and trauma. The memory can change without the story being told — distance, pace and return are made of words.",
+      experiments: [
+        { h: "The three-session map", body: "Write the three sessions in your own words, one paragraph each, as if explaining them to a colleague who has never heard of the process. If you can explain it simply, you understand it.", write: true, label: "The three sessions, in my words", ph: "Preparation… The core process… Review…" },
+        { h: "Three sentences of safe language", body: "Write one sentence for distance, one for pace, one for the return. Say them out loud. They should be calm, slow, and yours.", write: true, label: "Distance · Pace · Return", ph: "Distance: …\nPace: …\nReturn: …" },
+        { h: "The verbalise / ruminate test", body: "Next time someone is telling you something hard, notice which way the words are moving. Is the telling leading somewhere new, or circling? Is the body loosening or tightening? If it is tightening, stop and change the frame — do not keep digging." },
+        { h: "The number", body: "Ask for a number instead of a story: \"On a scale of one to ten, how is it now?\" The number is often more honest, and safer, than the story.", write: true, label: "The number", ph: "It was a… It is now…" },
+        { h: "The screen, tested", body: "Offer the frame: \"You're here. That's over there, on a screen. We don't have to go into it.\" Notice whether the distance changes how they talk." },
+        { h: "The script, spoken", body: "Take the four-line script from this part and say it out loud, slowly, to yourself. Notice where your own voice tightens. That is where your practice needs the work." }
+      ],
+      ref: {
+        caption: "What she says, and the frame the process holds",
+        head: ["What she says", "The frame"],
+        rows: [
+          ["\"I can't say it out loud.\"", "\"You don't have to. The memory can change without it.\""],
+          ["\"It's like I'm back there.\"", "\"You're here. The memory is on the screen.\""],
+          ["\"I keep going over it.\"", "\"Then we run it backwards — faster than it can catch you.\""],
+          ["\"I'm afraid I'll break down.\"", "\"You are safe in this room. We can stop at any time.\""],
+          ["\"It was a ten.\"", "\"Now come back to the room. How is it now?\""]
+        ]
+      },
+      quiz: null
+    },
+    {
+      id: "p6", tab: "6 · Practice", title: "Part 6 — Practice, your own language",
+      intro: "Turn the five skills into something you do. One clean question a day. One image a week. One minute of arrival. Keep it small, and honest.",
+      experiments: [
+        { h: "The first log entry", body: "This week, write one conversation into the reflective log. Five minutes, five questions. That is the whole start.", write: true, label: "One conversation", ph: "What happened… Deletions… Interpretations… Metaphor… What I'd ask next…" },
+        { h: "The one clean question", body: "Catch one fuzzy sentence — \"It's just a lot\", \"I'm not doing well\", \"They don't understand\" — and ask the one clean question that opens it.", write: true, label: "The fuzzy sentence, opened", ph: "\"It's just a lot\" → what's the hardest part? …" },
+        { h: "The sixty-second arrival", body: "Before your next conversation, stand still for sixty seconds. Feet, breath, then words. Notice whether the conversation is different." },
+        { h: "The image you live in", body: "What metaphor are you living in this week? \"I'm drowning\"? \"I'm treading water\"? \"I'm holding it together\"? Write it down. Do not fix it. Just see it.", write: true, label: "The image I'm living in", ph: "This week I'm…" },
+        { h: "The month review", body: "In a month, read your log back. Underline the question you use most and the question you avoid most. That pair is your next year's work." },
+        { h: "The handoff", body: "Try the \"room, door to debrief\" walk once — even just in your head, for one shift. Notice which stage you are strongest in, and which you drop. The dropped one is your next practice." },
+        { h: "The one sentence", body: "Tomorrow, give someone one clean, true sentence instead of a paragraph. Notice whether it opens the room more. It usually does." }
+      ],
+      ref: {
+        caption: "The five skills, and the tell it is working",
+        head: ["Skill", "The practice", "The tell"],
+        rows: [
+          ["The map", "Notice one deletion a day", "You hear the gap before she fills it"],
+          ["Precision", "One clean question a day", "The room opens instead of closing"],
+          ["Metaphor", "One image a week, uncorrected", "You see the shape before you name it"],
+          ["Presence", "One sixty-second arrival", "The silence stops feeling like a gap"],
+          ["The three-step process", "Write one safe-language script", "You can say it slowly, and mean it"]
+        ]
+      },
+      quiz: null
+    }
+  ];
+
+  var tabsEl = document.getElementById("tabs");
+  var panelsEl = document.getElementById("panels");
+
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+
+  PARTS.forEach(function(part, pi){
+    var tab = el("button","tab",part.tab);
+    tab.type="button"; tab.id="tab-"+part.id;
+    tab.setAttribute("role","tab");
+    tab.setAttribute("aria-controls","panel-"+part.id);
+    tab.setAttribute("aria-selected", pi===0 ? "true":"false");
+    tab.addEventListener("click", function(){ select(pi); });
+    tabsEl.appendChild(tab);
+
+    var panel = el("section","panel");
+    panel.id="panel-"+part.id; panel.setAttribute("role","tabpanel"); panel.setAttribute("aria-labelledby","tab-"+part.id);
+    if(pi!==0) panel.hidden = true;
+
+    panel.appendChild(el("h2",null,part.title));
+    panel.appendChild(el("p","mute",part.intro));
+
+    part.experiments.forEach(function(ex, ei){
+      var box = el("div","experiment");
+      box.appendChild(el("h3",null,ex.h));
+      box.appendChild(el("p",null,ex.body));
+      if(ex.write){
+        var lab = el("label","field");
+        lab.appendChild(el("span",null,ex.label || "Write here"));
+        var ta = el("textarea","lined");
+        var key = part.id+":"+ei;
+        if(store[key]!=null) ta.value=store[key];
+        ta.setAttribute("placeholder", ex.ph || "");
+        ta.addEventListener("input", function(){ store[key]=ta.value; save(); });
+        lab.appendChild(ta);
+        box.appendChild(lab);
+      }
+      panel.appendChild(box);
+    });
+
+    if(part.ref){
+      var refBox = el("div","worksheet");
+      refBox.appendChild(el("h3",null,part.ref.caption));
+      refBox.appendChild(buildTable(part.ref.head, part.ref.rows));
+      panel.appendChild(refBox);
+    }
+
+    if(part.quiz){
+      panel.appendChild(buildQuiz(part.quiz));
+    }
+
+    panelsEl.appendChild(panel);
+  });
+
+  function buildTable(head, rows){
+    var wrap=el("div","tablewrap"); var t=document.createElement("table");
+    var thead=document.createElement("thead"); var hr=document.createElement("tr");
+    head.forEach(function(h){ var th=document.createElement("th"); th.textContent=h; hr.appendChild(th); });
+    thead.appendChild(hr); t.appendChild(thead);
+    var tb=document.createElement("tbody");
+    rows.forEach(function(r){ var tr=document.createElement("tr"); r.forEach(function(c){ var td=document.createElement("td"); td.textContent=c; tr.appendChild(td); }); tb.appendChild(tr); });
+    t.appendChild(tb); wrap.appendChild(t); return wrap;
+  }
+
+  function buildQuiz(q){
+    var box=el("div","quiz");
+    box.appendChild(el("h3",null,q.caption));
+    if(q.intro) box.appendChild(el("p","mute",q.intro));
+    q.questions.forEach(function(item){
+      var qd=el("div","q");
+      qd.appendChild(el("p","sent",item.s));
+      var opts=el("div","opts");
+      var fb=el("p","fb","");
+      var answered=false;
+      q.opts.forEach(function(label, oi){
+        var b=el("button","opt",label);
+        b.type="button"; b.setAttribute("aria-pressed","false");
+        b.addEventListener("click", function(){
+          if(answered) return; answered=true;
+          opts.querySelectorAll(".opt").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+          b.setAttribute("aria-pressed","true");
+          if(oi===item.a){
+            b.classList.add("right"); fb.className="fb right"; fb.textContent="Yes. "+(item.why||"");
+          } else {
+            b.classList.add("wrong");
+            var right=opts.querySelectorAll(".opt")[item.a]; if(right) right.classList.add("right");
+            fb.className="fb wrong"; fb.textContent="Not quite — it's " + q.opts[item.a] + ". " + (item.why||"");
+          }
+          opts.querySelectorAll(".opt").forEach(function(x){ x.disabled=true; });
+        });
+        opts.appendChild(b);
+      });
+      qd.appendChild(opts); qd.appendChild(fb); box.appendChild(qd);
+    });
+    return box;
+  }
+
+  function select(pi){
+    PARTS.forEach(function(part, i){
+      var tab=document.getElementById("tab-"+part.id);
+      var panel=document.getElementById("panel-"+part.id);
+      var on = i===pi;
+      tab.setAttribute("aria-selected", on?"true":"false");
+      panel.hidden = !on;
+    });
+  }
+
+  var clr=document.getElementById("clear");
+  if(clr) clr.addEventListener("click", function(){
+    if(!confirm("Clear everything you have written in practice? This cannot be undone.")) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    store={};
+    document.querySelectorAll("#panels textarea").forEach(function(ta){ ta.value=""; });
+    flash();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Six-week diary — Language Matters</title>
+<meta name="description" content="The six-week practice diary from Language Matters — a prompt, a log and a short review for each week. Saved in your browser, or printable.">
+<meta name="theme-color" content="#EDEFEA">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="lm.css">
+</head>
+<body>
+
+<nav class="site">
+  <a class="brand" href="./">Language Matters</a>
+  <a href="./">The book</a>
+  <a href="worksheets.html">Worksheets</a>
+  <a href="diary.html" aria-current="page">Six-week diary</a>
+  <a href="practice.html">Practice</a>
+</nav>
+
+<header class="page wrap">
+  <p class="eyebrow">Appendix B</p>
+  <h1>Six-week diary</h1>
+  <p class="lede">One week at a time: a prompt, a log of what you noticed, and a short review.</p>
+  <p class="mute">It isn't a report and it isn't a confession — one line is enough. Change the names. Don't write anything that would identify a woman. What you write saves in this browser, and you can print a blank copy to use by hand.</p>
+  <div class="toolbar no-print">
+    <button class="btn" onclick="window.print()">Print a blank diary</button>
+    <span class="savepill" id="saved">Saved</span>
+    <button class="btn ghost" id="clear">Clear my diary</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="worksheet">
+    <h2>Week 1 — The map</h2>
+    <p class="sub"><strong>Prompt:</strong> Think of a conversation this week where you felt pulled in. What was the sentence that pulled you?</p>
+    <label class="field"><span>Log</span><textarea class="lined" data-cell="w1"></textarea></label>
+    <label class="field"><span>Review — what did you notice about your own language?</span><textarea class="lined" data-cell="r1" style="min-height:5rem"></textarea></label>
+  </section>
+
+  <section class="worksheet">
+    <h2>Week 2 — Precision</h2>
+    <p class="sub"><strong>Prompt:</strong> Which question did you ask this week that changed the conversation — and which one did you avoid?</p>
+    <label class="field"><span>Log</span><textarea class="lined" data-cell="w2"></textarea></label>
+    <label class="field"><span>Review — where did you correct instead of asking?</span><textarea class="lined" data-cell="r2" style="min-height:5rem"></textarea></label>
+  </section>
+
+  <section class="worksheet">
+    <h2>Week 3 — Metaphor</h2>
+    <p class="sub"><strong>Prompt:</strong> What image did someone live in this week? What did it make possible, and what did it hide?</p>
+    <label class="field"><span>Log</span><textarea class="lined" data-cell="w3"></textarea></label>
+    <label class="field"><span>Review — what is your own operating metaphor this week?</span><textarea class="lined" data-cell="r3" style="min-height:5rem"></textarea></label>
+  </section>
+
+  <section class="worksheet">
+    <h2>Week 4 — Presence</h2>
+    <p class="sub"><strong>Prompt:</strong> When did you stay with a silence instead of filling it? What happened?</p>
+    <label class="field"><span>Log</span><textarea class="lined" data-cell="w4"></textarea></label>
+    <label class="field"><span>Review — what makes it hard for you to be still?</span><textarea class="lined" data-cell="r4" style="min-height:5rem"></textarea></label>
+  </section>
+
+  <section class="worksheet">
+    <h2>Week 5 — The three-step process</h2>
+    <p class="sub"><strong>Prompt:</strong> What would it mean to know that a memory can change without the story being told?</p>
+    <label class="field"><span>Log</span><textarea class="lined" data-cell="w5"></textarea></label>
+    <label class="field"><span>Review — which part of the three sessions feels hardest to hold, and why?</span><textarea class="lined" data-cell="r5" style="min-height:5rem"></textarea></label>
+  </section>
+
+  <section class="worksheet">
+    <h2>Week 6 — Integration</h2>
+    <p class="sub"><strong>Prompt:</strong> Read the whole diary. What has changed in your language?</p>
+    <label class="field"><span>Log</span><textarea class="lined" data-cell="w6"></textarea></label>
+    <label class="field"><span>Review — what will you keep doing after this book?</span><textarea class="lined" data-cell="r6" style="min-height:5rem"></textarea></label>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap" style="padding:0">
+    <em>Language Matters</em> · six-week diary · free to read, share and print.<br>
+    <span style="font-size:.8rem">Saved in this browser only. Clearing your browser data will clear the diary.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='lm.diary.v1';
+  var store={};
+  try{ store=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ store={}; }
+  var pill=document.getElementById('saved'); var t=null;
+  function flash(){ if(!pill) return; pill.classList.add('show'); clearTimeout(t); t=setTimeout(function(){pill.classList.remove('show');},1200); }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} flash(); }
+  document.querySelectorAll('textarea[data-cell]').forEach(function(ta){
+    var key=ta.getAttribute('data-cell');
+    if(store[key]!=null) ta.value=store[key];
+    ta.addEventListener('input',function(){ store[key]=ta.value; save(); });
+  });
+  var clr=document.getElementById('clear');
+  if(clr) clr.addEventListener('click',function(){
+    if(!confirm('Clear your whole diary? This cannot be undone.')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    document.querySelectorAll('textarea[data-cell]').forEach(function(ta){ ta.value=''; });
+    store={}; flash();
+  });
+})();
+</script>
+</body>
+</html>

@@ -82,12 +82,12 @@ a.card:hover{border-color:var(--accent)}
 
 /* the book: cover + blurb */
 .book-intro{display:grid; gap:1.4rem; grid-template-columns:1fr; align-items:start}
-@media(min-width:640px){.book-intro{grid-template-columns:150px 1fr; gap:1.8rem}}
-.cover{margin:0 auto; max-width:170px}
+@media(min-width:640px){.book-intro{grid-template-columns:110px 1fr; gap:1.6rem}}
+.cover{margin:0 auto; max-width:140px}
 @media(min-width:640px){.cover{margin:0; max-width:none}}
 .cover img{
-  width:100%; display:block; border-radius:8px; border:1px solid var(--rule);
-  box-shadow:0 10px 30px rgba(20,30,40,.16);
+  width:100%; display:block; border-radius:6px; border:1px solid var(--rule);
+  box-shadow:0 4px 12px rgba(20,30,40,.10);
 }
 
 /* parts list */
